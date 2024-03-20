@@ -19,6 +19,11 @@
               >LinkedIn</nuxt-link
             >
           </li>
+          <li class="link-item">
+            <nuxt-link class="link" href="mailto:portfolio@taylr.dev"
+              >Email</nuxt-link
+            >
+          </li>
         </ul>
       </div>
     </div>
@@ -101,6 +106,26 @@
       text-align: left;
       color: #fff;
       text-decoration: none;
+      position: relative;
+      &::before {
+        content: '';
+        position: absolute;
+        width: 100%;
+        height: 2px;
+        border-radius: 2px;
+        background-color: #fff;
+        bottom: 0.12em;
+        left: 0;
+        transform-origin: right;
+        transform: scaleX(0);
+        transition: transform 0.3s ease-in-out;
+      }
+      &:hover {
+        &::before {
+          transform-origin: left;
+          transform: scaleX(1);
+        }
+      }
     }
   }
 }
