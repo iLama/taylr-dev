@@ -25,11 +25,6 @@
               >LinkedIn</nuxt-link
             >
           </li>
-          <li class="link-item">
-            <nuxt-link class="link" href="mailto:portfolio@taylr.dev"
-              >Email</nuxt-link
-            >
-          </li>
         </ul>
       </div>
     </div>
