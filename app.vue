@@ -2,7 +2,13 @@
   <main id="about">
     <waves-top-wave />
     <div class="container">
-      <the-logo id="name" />
+      <img
+        id="name"
+        src="/assets/images/logo.svg"
+        alt="Taylor Simpson"
+        width="352"
+        height="137"
+      />
       <div id="descriptor">
         <p>
           A full-stack web developer working on startups, websites, and
