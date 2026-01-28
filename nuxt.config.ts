@@ -19,7 +19,7 @@ export default defineNuxtConfig({
       enabled: true,
     },
   },
-  modules: ['@nuxt/eslint', '@nuxtjs/html-validator', '@nuxt/fonts'],
+  modules: ['@nuxt/eslint', '@nuxtjs/html-validator', '@nuxt/fonts', '@nuxt/content', '@nuxt/image'],
   fonts: {
     families: [
       { name: 'Bungee Shade', provider: 'google' },

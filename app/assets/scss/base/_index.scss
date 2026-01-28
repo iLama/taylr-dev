@@ -1,5 +1,22 @@
 @use 'typography' as *;
 
+:root {
+  /* Foundation */
+  --bg-main: #0d0d0d;
+  --card-bg: #131313;
+  --text-main: #ffffff;
+
+  /* Your Wave Palette */
+  --wave-1: #1f222d;
+  --wave-2: #222631;
+  --wave-3: #232a35;
+  --wave-4: #262e3a;
+
+  /* Borders & Accents */
+  --card-border: rgba(255, 255, 255, 0.08);
+  --card-border-hover: rgba(255, 255, 255, 0.3);
+}
+
 html {
   font-size: 12px;
 
@@ -9,7 +26,8 @@ html {
 }
 
 body {
-  background-color: #171717;
+  background-color: var(--bg-main);
+  color: var(--text-main);
   margin: 0;
   padding: 0;
   overflow-x: hidden;
