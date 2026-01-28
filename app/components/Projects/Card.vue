@@ -2,38 +2,44 @@
 const props = defineProps(['project']);
 const card = ref(null);
 
+const prefabs = {
+  website: 'View Website',
+  component: 'View Component',
+  laravel: 'View Repository',
+  nuxt: 'View Live Demo',
+  default: 'View Project'
+};
+
+const ctaLabel = computed(() => {
+  if (props.project.cta) return props.project.cta;
+  return prefabs[props.project.type] || prefabs.default;
+});
+
 const handleMouseMove = (e) => {
-  if (!card.value) return;
+  const el = card.value?.$el;
+  if (!el) return;
 
-  const { left, top, width, height } = card.value.getBoundingClientRect();
+  const { left, top } = el.getBoundingClientRect();
 
-  // Mouse coordinates relative to the card
-  const x = e.clientX - left;
-  const y = e.clientY - top;
-
-  // Rotation calculation (-0.5 to 0.5 range)
-  const xPct = (x / width - 0.5);
-  const yPct = (y / height - 0.5);
-
-  // Set the variables on the card element
-  card.value.style.setProperty('--mouse-x', `${x}px`);
-  card.value.style.setProperty('--mouse-y', `${y}px`);
-  card.value.style.setProperty('--ry', `${(xPct * 3).toFixed(2)}deg`);
-  card.value.style.setProperty('--rx', `${(yPct * -3).toFixed(2)}deg`);
-  card.value.style.setProperty('--spotlight-opacity', '1');
+  // Update mouse position and show spotlight
+  el.style.setProperty('--mouse-x', `${e.clientX - left}px`);
+  el.style.setProperty('--mouse-y', `${e.clientY - top}px`);
+  el.style.setProperty('--spotlight-opacity', '1');
 };
 
 const resetInteraction = () => {
-  if (!card.value) return;
-  // Reset tilt and hide the spotlight
-  card.value.style.setProperty('--rx', '0deg');
-  card.value.style.setProperty('--ry', '0deg');
-  card.value.style.setProperty('--spotlight-opacity', '0');
+  const el = card.value?.$el;
+  if (!el) return;
+
+  // Hide spotlight when mouse leaves
+  el.style.setProperty('--spotlight-opacity', '0');
 };
 </script>
 <template>
-  <div
+  <NuxtLink
     ref="card"
+    :to="project.link"
+    target="_blank"
     class="project-card"
     @mousemove="handleMouseMove"
     @mouseleave="resetInteraction"
@@ -55,43 +61,53 @@ const resetInteraction = () => {
       <div class="tech-pills">
         <span v-for="tech in project.stack" :key="tech">{{ tech }}</span>
       </div>
+
+      <div class="cta-label">
+        {{ ctaLabel }}
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="14"
+          height="14"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <line x1="7" y1="17" x2="17" y2="7"></line>
+          <polyline points="7 7 17 7 17 17"></polyline>
+        </svg>
+      </div>
     </div>
-  </div>
+  </NuxtLink>
 </template>
 
 <style scoped lang="scss">
 .project-card {
-  --rx: 0deg;
-  --ry: 0deg;
   --mouse-x: 50%;
   --mouse-y: 50%;
   --spotlight-opacity: 0;
 
-  display: block;
-  background: var(--card-bg); /* Updated to #131313 */
+  display: flex;
+  flex-direction: column;
+  background: var(--card-bg);
   border: 1px solid var(--card-border);
   border-radius: 16px;
   padding: 0.5rem;
   position: relative;
   overflow: hidden;
   text-decoration: none;
-  transition:
-    transform 0.15s ease-out,
-    border-color 0.3s ease;
-
-  transform: perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry));
-  transform-style: preserve-3d;
-  will-change: transform;
+  transition: border-color 0.3s ease;
 
   &::before {
     content: '';
     position: absolute;
     inset: 0;
-    /* Spotlight stays behind content */
     background: radial-gradient(
       600px circle at var(--mouse-x) var(--mouse-y),
-      rgba(38, 46, 58, 0.35),
-      /* Wave 4 based glow */ transparent 70%
+      rgba(38, 46, 58, 0.45),
+      transparent 70%
     );
     z-index: 1;
     pointer-events: none;
@@ -101,17 +117,26 @@ const resetInteraction = () => {
 
   &:hover {
     border-color: var(--card-border-hover);
+
+    .card-body .cta-label {
+      color: #ffffff !important;
+      letter-spacing: 0.15em;
+
+      svg {
+        stroke: #ffffff !important;
+        transform: translate(3px, -3px);
+      }
+    }
   }
 
   .inset-hero {
     position: relative;
     z-index: 2;
-    background: var(--wave-1); /* #1f222d */
+    background: var(--wave-1);
     border-radius: 12px;
     aspect-ratio: 16 / 9;
     overflow: hidden;
     box-shadow: inset 0 4px 20px rgba(0, 0, 0, 0.8);
-    transform: translateZ(40px);
 
     img {
       width: 100%;
@@ -123,39 +148,72 @@ const resetInteraction = () => {
   .card-body {
     position: relative;
     z-index: 3;
-    padding: 1rem 1.5rem;
+    padding: 1.25rem 1rem 1rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+
     h3 {
       color: var(--text-main);
       margin: 0 0 0.5rem 0;
-      font-size: 1.25rem;
+      font-size: 1.75rem;
       font-weight: 600;
     }
 
     p {
-      color: rgba(255, 255, 255, 0.6);
-      font-size: 0.95rem;
-      line-height: 1.6;
-      margin: 0;
+      color: #ffffff;
+      font-size: 1.2rem;
+      line-height: 1.25;
+      margin: 0 0 1.5rem;
+      max-width: 35ch;
     }
-  }
 
-  .tech-pills {
-    position: relative;
-    z-index: 3;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 1.5rem;
+    .tech-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 2rem;
 
-    span {
-      background: var(--wave-2); /* Using slightly lighter wave for contrast */
-      border: 1px solid var(--wave-4);
-      color: rgba(255, 255, 255, 0.9);
-      font-size: 0.7rem;
-      padding: 4px 12px;
-      border-radius: 6px;
+      span {
+        background: rgba(38, 46, 58, 0.25);
+        border: 1px solid rgba(164, 177, 205, 0.15);
+        color: rgba(255, 255, 255, 0.75);
+        font-size: 0.75rem;
+        padding: 4px 10px;
+        border-radius: 4px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        font-weight: 700;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+        &:hover {
+          background: rgba(38, 46, 58, 0.6);
+          border-color: rgba(255, 255, 255, 0.4);
+          color: #ffffff;
+          transform: translateY(-2px);
+          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+      }
+    }
+
+    .cta-label {
+      margin-top: auto;
+      font-size: 0.86rem;
+      font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.12em;
+      color: rgba(255, 255, 255, 0.35);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+      svg {
+        stroke: rgba(255, 255, 255, 0.35);
+        transition:
+          transform 0.3s ease,
+          stroke 0.3s ease;
+      }
     }
   }
 }
