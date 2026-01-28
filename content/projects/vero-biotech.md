@@ -1,9 +1,9 @@
 ---
 title: "Vero Biotech"
-description: "High-performance Lottie & SVG animation block for WordPress."
+description: "Corporate website for Vero Biotech, a medical device company specializing in inhaled nitric oxide delivery with their GENOSYL® Delivery System."
 image: "/assets/images/projects/vero-biotech.png"
-stack: ["Nuxt", "Nuxt Content", "SCSS", "Lottie"]
+stack: ["WordPress", "Gutenberg", "ACF Blocks", "SCSS"]
 type: "website"
-link: "https://kadiko.com"
-order: 1
+link: "https://www.vero-biotech.com/"
+order: 3
 ---

@@ -13,7 +13,7 @@ const mySocials = [
 ]
 
 const { data: projects } = await useAsyncData('projects', () =>
-  queryCollection('projects').order('order', 'ASC').limit(6).all(),
+  queryCollection('projects').order('order', 'ASC').limit(10).all(),
 )
 </script>
 

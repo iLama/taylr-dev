@@ -1,9 +1,9 @@
 ---
-title: "Kadiko"
-description: "High-performance Lottie & SVG animation block for WordPress."
-image: "/assets/images/projects/kadiko-hero.png"
-stack: ["Nuxt", "Nuxt Content", "SCSS", "Lottie"]
+title: "Jewel"
+description: "Product website for Jewel® Patch-WCD, a wearable cardioverter defibrillator providing continuous protection against sudden cardiac arrest with weekly battery changes."
+image: "/assets/images/projects/jewel.png"
+stack: ["WordPress", "Gutenberg", "ACF Blocks", "SCSS", "PHP"]
 type: "website"
-link: "https://kadiko.com"
-order: 1
+link: "https://myjewel.com/"
+order: 5
 ---

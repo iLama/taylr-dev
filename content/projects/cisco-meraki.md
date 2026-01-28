@@ -1,9 +1,9 @@
 ---
-title: "Kadiko"
-description: "High-performance Lottie & SVG animation block for WordPress."
-image: "/assets/images/projects/kadiko-hero.png"
-stack: ["Nuxt", "Nuxt Content", "SCSS", "Lottie"]
+title: "Supercharge Cloud Networking"
+description: "Lead generation microsite for Cisco Meraki's cloud-managed networking platform, targeting small and midsize businesses with simplified IT solutions."
+image: "/assets/images/projects/cisco-meraki.png"
+stack: ["Static HTML", "SCSS", "JavaScript (ES6+)", "AOS"]
 type: "website"
-link: "https://kadiko.com"
-order: 1
+link: "https://supercharge-cloud-networking.com/"
+order: 6
 ---
