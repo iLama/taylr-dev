@@ -1,5 +1,6 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
+  compatibilityDate: '2026-01-27',
   app: {
     head: {
       title: 'Taylor Simpson',
@@ -18,7 +19,7 @@ export default defineNuxtConfig({
       enabled: true,
     },
   },
-  modules: ['@nuxtjs/eslint-module', '@nuxtjs/html-validator', '@nuxt/fonts'],
+  modules: ['@nuxt/eslint', '@nuxtjs/html-validator', '@nuxt/fonts'],
   fonts: {
     families: [
       { name: 'Bungee Shade', provider: 'google' },

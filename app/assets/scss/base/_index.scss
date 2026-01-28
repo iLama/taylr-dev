@@ -1,4 +1,4 @@
-@import 'typography';
+@use 'typography' as *;
 
 html {
   font-size: 12px;

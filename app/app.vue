@@ -28,11 +28,91 @@
         </ul>
       </div>
     </div>
+    
     <waves-bottom-wave />
   </main>
+
+  <div class="portfolio-grid">
+      <article class="project-card">
+          <div class="inset-hero">
+            <img src="" alt="projecttitle" loading="lazy" />
+          </div>
+          <div class="card-content">
+            <h1>project name</h1>
+            <p>me</p>
+            <ul class="tech-pills">
+           
+            </ul>
+          </div>
+        </article>
+    </div>
 </template>
 
 <style lang="scss" scoped>
+
+
+.portfolio-grid {
+  --bg: #171717;
+  --white: #ffffff;
+  --gray-25: #252525;
+  --card-border: rgba(255, 255, 255, 0.15);
+  --card-bg: #262e3a;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 2rem;
+  perspective: 1000px; // Required for the 3D tilt
+
+  .project-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    padding: 1.5rem;
+    transition: transform 0.1s ease-out;
+    transform-style: preserve-3d;
+
+    &:hover {
+      border-color: var(--white); // Sharpen on hover
+    }
+
+    .inset-hero {
+      background: var(--gray-25);
+      border-radius: 12px;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      box-shadow: inset 0 4px 12px rgba(0, 0, 0, 0.5);
+      transform: translateZ(20px); // Native "pop" effect
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0.9;
+      }
+    }
+
+    .card-content {
+      margin-top: 1.5rem;
+      
+      h3 { font-weight: 600; color: var(--white); }
+      p { color: rgba(255, 255, 255, 0.7); font-size: 0.9rem; }
+    }
+
+    .tech-pills {
+      display: flex;
+      gap: 0.5rem;
+      list-style: none;
+      padding: 0;
+      
+      li {
+        font-size: 0.7rem;
+        border: 1px solid var(--card-border);
+        padding: 2px 8px;
+        border-radius: 100px;
+        text-transform: uppercase;
+      }
+    }
+  }
+}
 #about {
   padding-top: 30vh;
   padding-bottom: 30vh;
