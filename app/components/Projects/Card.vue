@@ -1,45 +1,43 @@
 <script setup>
-const props = defineProps(['project']);
-const card = ref(null);
+const props = defineProps(['project'])
+const card = ref(null)
 
 const prefabs = {
   website: 'View Website',
   component: 'View Component',
   laravel: 'View Repository',
   nuxt: 'View Live Demo',
-  default: 'View Project'
-};
+  default: 'View Project',
+}
 
 const ctaLabel = computed(() => {
-  if (props.project.cta) return props.project.cta;
-  return prefabs[props.project.type] || prefabs.default;
-});
+  if (props.project.cta) return props.project.cta
+  return prefabs[props.project.type] || prefabs.default
+})
 
 const handleMouseMove = (e) => {
-  const el = card.value?.$el;
-  if (!el) return;
+  const el = card.value?.$el
+  if (!el) return
 
-  const { left, top } = el.getBoundingClientRect();
-
-  // Update mouse position and show spotlight
-  el.style.setProperty('--mouse-x', `${e.clientX - left}px`);
-  el.style.setProperty('--mouse-y', `${e.clientY - top}px`);
-  el.style.setProperty('--spotlight-opacity', '1');
-};
+  const { left, top } = el.getBoundingClientRect()
+  el.style.setProperty('--mouse-x', `${e.clientX - left}px`)
+  el.style.setProperty('--mouse-y', `${e.clientY - top}px`)
+  el.style.setProperty('--spotlight-opacity', '1')
+}
 
 const resetInteraction = () => {
-  const el = card.value?.$el;
-  if (!el) return;
-
-  // Hide spotlight when mouse leaves
-  el.style.setProperty('--spotlight-opacity', '0');
-};
+  const el = card.value?.$el
+  if (!el) return
+  el.style.setProperty('--spotlight-opacity', '0')
+}
 </script>
+
 <template>
   <NuxtLink
     ref="card"
     :to="project.link"
     target="_blank"
+    rel="noopener noreferrer"
     class="project-card"
     @mousemove="handleMouseMove"
     @mouseleave="resetInteraction"
@@ -47,10 +45,11 @@ const resetInteraction = () => {
     <div class="inset-hero">
       <NuxtImg
         :src="project.image"
-        :alt="project.title"
+        :alt="`${project.title} Project Screenshot`"
         width="800"
         height="450"
         format="webp"
+        loading="lazy"
       />
     </div>
 
@@ -58,13 +57,14 @@ const resetInteraction = () => {
       <h3>{{ project.title }}</h3>
       <p>{{ project.description }}</p>
 
-      <div class="tech-pills">
-        <span v-for="tech in project.stack" :key="tech">{{ tech }}</span>
-      </div>
+      <ul class="tech-pills">
+        <li v-for="tech in project.stack" :key="tech">{{ tech }}</li>
+      </ul>
 
       <div class="cta-label">
         {{ ctaLabel }}
         <svg
+          aria-hidden="true"
           xmlns="http://www.w3.org/2000/svg"
           width="14"
           height="14"
@@ -100,6 +100,7 @@ const resetInteraction = () => {
   text-decoration: none;
   transition: border-color 0.3s ease;
 
+  /* Spotlight Effect */
   &::before {
     content: '';
     position: absolute;
@@ -117,6 +118,10 @@ const resetInteraction = () => {
 
   &:hover {
     border-color: var(--card-border-hover);
+
+    .inset-hero::after {
+      background-color: rgba(0, 0, 0, 0);
+    }
 
     .card-body .cta-label {
       color: #ffffff !important;
@@ -138,6 +143,16 @@ const resetInteraction = () => {
     overflow: hidden;
     box-shadow: inset 0 4px 20px rgba(0, 0, 0, 0.8);
 
+    /* Tint Overlay */
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-color: rgba(19, 23, 31, 0.15);
+      transition: background-color 0.4s ease;
+      pointer-events: none;
+    }
+
     img {
       width: 100%;
       height: 100%;
@@ -155,8 +170,9 @@ const resetInteraction = () => {
 
     h3 {
       color: var(--text-main);
-      margin: 0 0 0.5rem 0;
+      margin: 0 0 1rem 0;
       font-size: 1.75rem;
+      line-height: 1.2;
       font-weight: 600;
     }
 
@@ -165,16 +181,22 @@ const resetInteraction = () => {
       font-size: 1.2rem;
       line-height: 1.25;
       margin: 0 0 1.5rem;
-      max-width: 35ch;
+
+      @media screen and (min-width: 48rem) {
+        max-width: 35ch;
+      }
     }
 
+    /* Updated to target UL/LI semantic list */
     .tech-pills {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      margin-bottom: 2rem;
+      margin: 0 0 2rem 0;
+      padding: 0; /* Reset UL default padding */
+      list-style: none; /* Reset UL default bullets */
 
-      span {
+      li {
         background: rgba(38, 46, 58, 0.25);
         border: 1px solid rgba(164, 177, 205, 0.15);
         color: rgba(255, 255, 255, 0.75);

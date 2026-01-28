@@ -1,16 +1,30 @@
 <script setup>
-defineProps({ links: { type: Array, required: true, default: () => [] } })
+defineProps({
+  links: {
+    type: Array,
+    required: true,
+    default: () => [],
+    // Senior Touch: Validate that the data structure is correct
+    validator: (items) => items.every(item => item.name && item.url && item.icon)
+  }
+})
 </script>
 
 <template>
   <ul class="social-links">
     <li v-for="link in links" :key="link.name" class="link-item">
-      <nuxt-link class="link" :href="link.url" target="_blank">
+      <NuxtLink
+        class="link"
+        :to="link.url"
+        external
+        target="_blank"
+        rel="noopener noreferrer"
+      >
         <svg viewBox="0 0 24 24" class="social-icon" aria-hidden="true">
           <path fill="currentColor" :d="link.icon" />
         </svg>
         <span class="social-label">{{ link.name }}</span>
-      </nuxt-link>
+      </NuxtLink>
     </li>
   </ul>
 </template>
@@ -19,13 +33,12 @@ defineProps({ links: { type: Array, required: true, default: () => [] } })
 .social-links {
   list-style: none;
   padding: 0;
+  /* Reset margins so the Parent Component (index.vue) can position this freely */
+  margin: 0;
   display: flex;
   flex-direction: column;
   justify-content: center;
   gap: 0.5rem;
-
-  /* Retaining the anchored 3.2rem margin */
-  margin: 2rem 0 0 3.2rem;
   text-align: left;
 
   .link {
@@ -38,14 +51,17 @@ defineProps({ links: { type: Array, required: true, default: () => [] } })
     line-height: 1.5;
     text-align: left;
 
-    /* Applying the bio highlight color */
+    /* Bio highlight color */
     color: #a4b1cd;
     text-decoration: none;
+    transition: color 0.3s ease; /* Smooth color transition */
 
     .social-icon {
       width: 1.75rem;
       height: 1.75rem;
       flex-shrink: 0;
+      /* Ensure icon takes color of parent */
+      fill: currentColor;
     }
 
     .social-label {
@@ -57,17 +73,16 @@ defineProps({ links: { type: Array, required: true, default: () => [] } })
         width: 100%;
         height: 2px;
         border-radius: 2px;
-        background-color: #a4b1cd; /* Matching underline color */
+        background-color: #a4b1cd;
         bottom: 0.12em;
         left: 0;
         transform-origin: right;
         transform: scaleX(0);
-        transition: transform 0.3s ease-in-out;
+        transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
       }
     }
 
     &:hover {
-      /* Glow effect to make them pop against the deep primary bg */
       color: #ffffff;
 
       .social-label {
