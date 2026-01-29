@@ -158,7 +158,7 @@ const { data: projects } = await useAsyncData('projects', () =>
   position: relative;
   z-index: 10;
 
-  @media screen and (min-width: 768px) {
+  @media screen and (min-width: 720px) {
     padding: 16vh 0;
     padding: 16dvh 0; /* iOS Safari fix */
   }
@@ -169,7 +169,7 @@ const { data: projects } = await useAsyncData('projects', () =>
     gap: 4rem 5%;
     justify-content: space-between;
 
-    @media screen and (min-width: 768px) {
+    @media screen and (min-width: 720px) {
       flex-direction: row;
     }
   }
@@ -183,13 +183,13 @@ const { data: projects } = await useAsyncData('projects', () =>
 
   .desktop-socials {
     display: none;
-    @media screen and (min-width: 768px) {
+    @media screen and (min-width: 720px) {
       display: block;
       margin: 2rem 0 0 3.2rem;
     }
   }
 
-  @media screen and (min-width: 768px) {
+  @media screen and (min-width: 720px) {
     width: clamp(250px, 32vw, 352px);
     margin: 0;
     flex-shrink: 0;
@@ -206,7 +206,7 @@ const { data: projects } = await useAsyncData('projects', () =>
   line-height: 1.25;
   font-weight: 400;
   margin: 0 auto;
-  @media screen and (min-width: 768px) {
+  @media screen and (min-width: 720px) {
     margin: -8px 0 0;
     max-width: 50rem;
     padding: 0;
@@ -220,7 +220,7 @@ const { data: projects } = await useAsyncData('projects', () =>
     display: block;
     margin-top: 2rem;
     margin-left: 0; /* Restored reset */
-    @media screen and (min-width: 768px) {
+    @media screen and (min-width: 720px) {
       display: none;
     }
   }
@@ -253,7 +253,7 @@ const { data: projects } = await useAsyncData('projects', () =>
     margin: 0 auto;
 
     /* Tablet: 2 Columns */
-    @media screen and (min-width: 768px) {
+    @media screen and (min-width: 720px) {
       grid-template-columns: repeat(2, 1fr);
     }
 

@@ -7,10 +7,17 @@ export default defineNuxtConfig({
       title: 'Taylor Simpson', // Fallback title
       link: [{ rel: 'icon', href: '/assets/images/favicon.svg' }],
       meta: [
-        { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-        { name: 'theme-color', content: '#090808' }
-      ]
-    }
+        {
+          name: 'viewport',
+          content: 'width=device-width, initial-scale=1, viewport-fit=cover',
+        },
+        { name: 'theme-color', content: '#222a37' },
+        {
+          name: 'apple-mobile-web-app-status-bar-style',
+          content: 'black-translucent',
+        },
+      ],
+    },
   },
   css: ['@/assets/scss/main.scss'],
   devtools: {
@@ -25,7 +32,7 @@ export default defineNuxtConfig({
     name: 'Taylor Simpson',
   },
   sitemap: {
-    urls: ['/'] 
+    urls: ['/'],
   },
   modules: [
     '@nuxt/eslint',
