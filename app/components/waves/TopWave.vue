@@ -63,10 +63,6 @@
 svg {
   position: absolute;
   width: 100%;
-  height: 309px;
-  max-height: 22vh;
-  top: 0;
-  left: 0;
-  right: 0;
+  height: 100%;
 }
 </style>
