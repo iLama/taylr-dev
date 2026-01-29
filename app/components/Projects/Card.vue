@@ -1,5 +1,10 @@
 <script setup>
-const props = defineProps(['project']);
+const props = defineProps({
+  project: {
+    type: Object,
+    required: true
+  }
+});
 const bounds = { x: 0, y: 0 };
 
 const prefabs = {
@@ -84,8 +89,8 @@ const handleMouseLeave = (e) => {
           stroke-linecap="round"
           stroke-linejoin="round"
         >
-          <line x1="7" y1="17" x2="17" y2="7"></line>
-          <polyline points="7 7 17 7 17 17"></polyline>
+          <line x1="7" y1="17" x2="17" y2="7" />
+          <polyline points="7 7 17 7 17 17" />
         </svg>
       </div>
     </div>
@@ -193,7 +198,7 @@ const handleMouseLeave = (e) => {
       line-height: 1.25;
       margin: 0 0 1.5rem;
 
-      @media screen and (min-width: 48rem) {
+      @media screen and (min-width: 768px) {
         max-width: 35ch;
       }
     }
