@@ -1,15 +1,14 @@
 <script setup>
-// 1. Define your core data once
-const title = 'Taylor Simpson | Senior Full-Stack Engineer';
-const description = 'Senior Full-Stack Engineer specializing in scalable Nuxt, Laravel, and WordPress architectures.';
-const url = 'https://taylr.dev';
-const image = 'https://taylr.dev/assets/images/social-share.jpg'; // MUST be an absolute URL for LinkedIn/Twitter
+const title = 'Taylor Simpson | Senior Full-Stack Engineer'
+const description =
+  'Senior Full-Stack Engineer specializing in scalable Nuxt, Laravel, and WordPress architectures.'
+const url = 'https://taylr.dev'
+const image = 'https://taylr.dev/assets/images/social-share.jpg'
 
 // 2. Apply Meta Tags (The "Look" on Socials)
 useSeoMeta({
   title,
   description,
-  // Canonical URL (Vital for SEO to prevent duplicates like taylr.dev/?source=twitter)
   canonical: url,
 
   // Open Graph (Facebook, LinkedIn, Slack)
@@ -26,7 +25,7 @@ useSeoMeta({
   twitterDescription: description,
   twitterImage: image,
   // twitterCreator: '@yourhandle', // Optional
-});
+})
 
 // 3. Schema.org JSON-LD (The "Knowledge Graph" Card)
 useHead({
@@ -45,11 +44,18 @@ useHead({
           'https://www.linkedin.com/in/tsimpson/',
           'https://www.instagram.com/llama_armada/',
         ],
-        knowsAbout: ['Vue.js', 'Nuxt', 'Laravel', 'WordPress', 'System Architecture', 'PHP']
-      })
-    }
-  ]
-});
+        knowsAbout: [
+          'Vue.js',
+          'Nuxt',
+          'Laravel',
+          'WordPress',
+          'System Architecture',
+          'PHP',
+        ],
+      }),
+    },
+  ],
+})
 
 // 1. Data: Social Links
 const mySocials = [
@@ -210,6 +216,9 @@ const { data: projects } = await useAsyncData('projects', () =>
     margin: -8px 0 0;
     max-width: 50rem;
     padding: 0;
+    flex: 1;
+    width: 100%;
+    min-width: 0;
   }
 
   p {
