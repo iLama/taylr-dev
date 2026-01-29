@@ -218,7 +218,6 @@ const { data: projects } = await useAsyncData('projects', () =>
     padding: 0;
     flex: 1;
     width: 100%;
-    min-width: 0;
   }
 
   p {
