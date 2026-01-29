@@ -1,4 +1,56 @@
 <script setup>
+// 1. Define your core data once
+const title = 'Taylor Simpson | Senior Full-Stack Engineer';
+const description = 'Senior Full-Stack Engineer specializing in scalable Nuxt, Laravel, and WordPress architectures.';
+const url = 'https://taylr.dev';
+const image = 'https://taylr.dev/assets/images/social-share.jpg'; // MUST be an absolute URL for LinkedIn/Twitter
+
+// 2. Apply Meta Tags (The "Look" on Socials)
+useSeoMeta({
+  title,
+  description,
+  // Canonical URL (Vital for SEO to prevent duplicates like taylr.dev/?source=twitter)
+  canonical: url,
+
+  // Open Graph (Facebook, LinkedIn, Slack)
+  ogTitle: title,
+  ogDescription: description,
+  ogUrl: url,
+  ogImage: image,
+  ogType: 'website',
+  ogSiteName: 'Taylor Simpson',
+
+  // Twitter / X
+  twitterCard: 'summary_large_image',
+  twitterTitle: title,
+  twitterDescription: description,
+  twitterImage: image,
+  // twitterCreator: '@yourhandle', // Optional
+});
+
+// 3. Schema.org JSON-LD (The "Knowledge Graph" Card)
+useHead({
+  script: [
+    {
+      type: 'application/ld+json',
+      children: JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'Person',
+        name: 'Taylor Simpson',
+        url: url,
+        jobTitle: 'Senior Full-Stack Engineer',
+        image: image,
+        sameAs: [
+          'https://github.com/iLama',
+          'https://www.linkedin.com/in/tsimpson/',
+          'https://www.instagram.com/llama_armada/',
+        ],
+        knowsAbout: ['Vue.js', 'Nuxt', 'Laravel', 'WordPress', 'System Architecture', 'PHP']
+      })
+    }
+  ]
+});
+
 // 1. Data: Social Links
 const mySocials = [
   {
@@ -28,6 +80,7 @@ const { data: projects } = await useAsyncData('projects', () =>
     <main>
       <section id="the-hero" class="section">
         <div class="container">
+          <h1 class="is-sr-only">Taylor Simpson</h1>
           <div class="profile-block">
             <the-word-mark class="profile-logo" />
             <social-links class="desktop-socials" :links="mySocials" />
@@ -154,6 +207,10 @@ const { data: projects } = await useAsyncData('projects', () =>
     margin: -8px 0 0;
     max-width: 50rem;
     padding: 0;
+  }
+
+  p {
+    margin-top: 0;
   }
 
   .mobile-socials {

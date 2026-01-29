@@ -47,10 +47,6 @@
 }
 
 .wordmark-svg {
-  /* Restores your exact original img dimensions */
-  width: 352px;
-  height: 137px;
-
   /* Keeps rendering sharp on high-DPI displays */
   image-rendering: -webkit-optimize-contrast;
 
@@ -60,5 +56,6 @@
   /* Ensures responsiveness */
   max-width: 100%;
   height: auto;
+  margin: auto;
 }
 </style>

@@ -1,12 +1,26 @@
-// app/assets/scss/_vars.scss
-$bg-main: #171717;
-$text-main: #fff;
+/* Source of Truth for Colors */
+:root {
+  /* Foundation */
+  --bg-main: #090808;
+  --card-bg: #131313;
+  --text-main: #ffffff;
+  --text-muted: rgba(255, 255, 255, 0.7);
 
-// Your Wave Palette
-$wave-1: #1f222d;
-$wave-2: #222631;
-$wave-3: #232a35;
-$wave-4: #262e3a;
+  /* Wave Palette */
+  --wave-1: #1f222d;
+  --wave-2: #222631;
+  --wave-3: #232a35;
+  --wave-4: #262e3a;
 
-// The "Pop" Blue (A slightly more vibrant version of $wave-4 for interactivity)
-$blue-pop: #3a4b63;
+  /* Accents */
+  --card-border: rgba(255, 255, 255, 0.08);
+  --card-border-hover: rgba(255, 255, 255, 0.3);
+  --highlight: #a4b1cd;
+  --blue-pop: #3a4b63;
+}
+
+/* SCSS Helpers (Optional, mapped to CSS vars) */
+$bg-main: var(--bg-main);
+$text-main: var(--text-main);
+$wave-1: var(--wave-1);
+$wave-4: var(--wave-4);

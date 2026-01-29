@@ -3,13 +3,14 @@ export default defineNuxtConfig({
   compatibilityDate: '2026-01-27',
   app: {
     head: {
-      title: 'Taylor Simpson',
-      htmlAttrs: {
-        lang: 'en',
-      },
+      htmlAttrs: { lang: 'en' },
+      title: 'Taylor Simpson', // Fallback title
       link: [{ rel: 'icon', href: '/assets/images/favicon.svg' }],
-      script: [],
-    },
+      meta: [
+        { name: 'viewport', content: 'width=device-width, initial-scale=1' },
+        { name: 'theme-color', content: '#090808' }
+      ]
+    }
   },
   css: ['@/assets/scss/main.scss'],
   devtools: {
@@ -19,7 +20,21 @@ export default defineNuxtConfig({
       enabled: true,
     },
   },
-  modules: ['@nuxt/eslint', '@nuxtjs/html-validator', '@nuxt/fonts', '@nuxt/content', '@nuxt/image'],
+  site: {
+    url: 'https://taylr.dev',
+    name: 'Taylor Simpson',
+  },
+  sitemap: {
+    urls: ['/'] 
+  },
+  modules: [
+    '@nuxt/eslint',
+    '@nuxtjs/html-validator',
+    '@nuxt/fonts',
+    '@nuxt/content',
+    '@nuxt/image',
+    '@nuxtjs/sitemap',
+  ],
   fonts: {
     families: [
       { name: 'Bungee Shade', provider: 'google' },

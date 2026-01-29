@@ -1,2 +1,11 @@
-@use './base/index' as *;
-@use './elements/index' as *;
+/* 1. Configuration */
+@use 'vars';
+
+/* 2. Global Resets */
+@use 'reset';
+
+/* 3. Typography (Fonts) */
+@use 'typography';
+
+/* 4. Layout (Grid/Structure) */
+@use 'layout';

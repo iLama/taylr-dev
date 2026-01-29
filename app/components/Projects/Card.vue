@@ -1,51 +1,60 @@
 <script setup>
-const props = defineProps(['project'])
-const card = ref(null)
+const props = defineProps(['project']);
+const bounds = { x: 0, y: 0 };
 
 const prefabs = {
   website: 'View Website',
   component: 'View Component',
   laravel: 'View Repository',
   nuxt: 'View Live Demo',
-  default: 'View Project',
-}
+  default: 'View Project'
+};
 
 const ctaLabel = computed(() => {
-  if (props.project.cta) return props.project.cta
-  return prefabs[props.project.type] || prefabs.default
-})
+  if (props.project.cta) return props.project.cta;
+  return prefabs[props.project.type] || prefabs.default;
+});
+
+const handleMouseEnter = (e) => {
+  const el = e.currentTarget;
+  // CALCULATION: Happens ONCE when you enter the card.
+  const rect = el.getBoundingClientRect();
+  bounds.x = rect.left;
+  bounds.y = rect.top;
+
+  el.style.setProperty('--spotlight-opacity', '1');
+};
 
 const handleMouseMove = (e) => {
-  const el = card.value?.$el
-  if (!el) return
+  const el = e.currentTarget;
+  // RENDER: Uses cached math. Zero layout thrashing.
+  const x = e.clientX - bounds.x;
+  const y = e.clientY - bounds.y;
 
-  const { left, top } = el.getBoundingClientRect()
-  el.style.setProperty('--mouse-x', `${e.clientX - left}px`)
-  el.style.setProperty('--mouse-y', `${e.clientY - top}px`)
-  el.style.setProperty('--spotlight-opacity', '1')
-}
+  el.style.setProperty('--mouse-x', `${x}px`);
+  el.style.setProperty('--mouse-y', `${y}px`);
+};
 
-const resetInteraction = () => {
-  const el = card.value?.$el
-  if (!el) return
-  el.style.setProperty('--spotlight-opacity', '0')
-}
+const handleMouseLeave = (e) => {
+  const el = e.currentTarget;
+  el.style.setProperty('--spotlight-opacity', '0');
+};
 </script>
 
 <template>
   <NuxtLink
-    ref="card"
     :to="project.link"
     target="_blank"
     rel="noopener noreferrer"
     class="project-card"
+    @mouseenter="handleMouseEnter"
     @mousemove="handleMouseMove"
-    @mouseleave="resetInteraction"
+    @mouseleave="handleMouseLeave"
   >
     <div class="inset-hero">
       <NuxtImg
         :src="project.image"
-        :alt="`${project.title} Project Screenshot`"
+        :alt="project.title + ' Screenshot'"
         width="800"
         height="450"
         format="webp"
@@ -116,20 +125,23 @@ const resetInteraction = () => {
     transition: opacity 0.4s ease;
   }
 
-  &:hover {
-    border-color: var(--card-border-hover);
+  /* Only apply hover logic on devices that support it */
+  @media (hover: hover) {
+    &:hover {
+      border-color: var(--card-border-hover);
 
-    .inset-hero::after {
-      background-color: rgba(0, 0, 0, 0);
-    }
+      .inset-hero::after {
+        background-color: rgba(0, 0, 0, 0);
+      }
 
-    .card-body .cta-label {
-      color: #ffffff !important;
-      letter-spacing: 0.15em;
+      .card-body .cta-label {
+        color: #ffffff !important;
+        letter-spacing: 0.15em;
 
-      svg {
-        stroke: #ffffff !important;
-        transform: translate(3px, -3px);
+        svg {
+          stroke: #ffffff !important;
+          transform: translate(3px, -3px);
+        }
       }
     }
   }
@@ -143,7 +155,6 @@ const resetInteraction = () => {
     overflow: hidden;
     box-shadow: inset 0 4px 20px rgba(0, 0, 0, 0.8);
 
-    /* Tint Overlay */
     &::after {
       content: '';
       position: absolute;
@@ -187,14 +198,13 @@ const resetInteraction = () => {
       }
     }
 
-    /* Updated to target UL/LI semantic list */
     .tech-pills {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
       margin: 0 0 2rem 0;
-      padding: 0; /* Reset UL default padding */
-      list-style: none; /* Reset UL default bullets */
+      padding: 0;
+      list-style: none;
 
       li {
         background: rgba(38, 46, 58, 0.25);
@@ -208,12 +218,14 @@ const resetInteraction = () => {
         font-weight: 700;
         transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 
-        &:hover {
-          background: rgba(38, 46, 58, 0.6);
-          border-color: rgba(255, 255, 255, 0.4);
-          color: #ffffff;
-          transform: translateY(-2px);
-          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        @media (hover: hover) {
+          &:hover {
+            background: rgba(38, 46, 58, 0.6);
+            border-color: rgba(255, 255, 255, 0.4);
+            color: #ffffff;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+          }
         }
       }
     }
