@@ -198,7 +198,7 @@ const handleMouseLeave = (e) => {
       line-height: 1.25;
       margin: 0 0 1.5rem;
 
-      @media screen and (min-width: 768px) {
+      @media screen and (min-width: 720px) {
         max-width: 35ch;
       }
     }
