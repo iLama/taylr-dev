@@ -1,0 +1,86 @@
+history:
+  - company: Supreme Optimization
+    role: Senior Developer
+    period: 2026 — Present
+    description: Core developer for Supreme Intelligence, a secure, healthcare-specific Artificial Intelligence Platform (AIP). Focused on consolidating disparate AI models and agent-based workflows into a unified, end-to-end system that powers business strategy, MLR review, and campaign activation.
+    stack:
+      - Laravel
+      - React
+      - Lovable
+      - Mem0
+      - Runbear
+      - Cline
+      - AI Agents
+  - company: Viewstream (dba Kadiko)
+    role: Senior Web Developer
+    period: 2011 — 2026
+    description: Lead developer for a diverse client roster including Autodesk, Adobe, Microsoft, SleepRes, Vantis Vascular, and Catalight. Responsible for architecting hosting environments, modernizing agency build processes with Nuxt and Laravel, and mentoring the development team. Managed the technical delivery for high-traffic campaigns and specialized product microsites under strict deadlines.
+    stack:
+      - Nuxt
+      - Laravel
+      - WordPress
+      - Docker
+      - AWS
+      - SCSS
+      - CI/CD
+      - MySQL
+
+  - company: Self-Employed
+    role: Freelance Developer
+    period: 2010 — 2011
+    description: Provided full-cycle web development for direct clients. Managed requirements gathering, design implementation, and server administration for custom LAMP-stack sites. Focused on delivering dynamic, client-manageable solutions using WordPress and CodeIgniter.
+    stack:
+      - PHP
+      - WordPress
+      - jQuery
+      - CodeIgniter
+      - MySQL
+      - HTML5
+      - CSS3
+      - Magento
+
+  - company: C3i3
+    role: Web Developer
+    period: 2009 — 2010
+    description: Developed a custom online project management terminal to streamline internal agency operations. specialized in extending CMS and e-commerce platforms (Magento, ModX) beyond their core capabilities to meet specific client business requirements.
+    stack:
+      - PHP
+      - Magento
+      - ModX
+      - WordPress
+      - ActionScript
+      - JavaScript
+
+  - company: Terradax
+    role: Web Developer
+    period: 2008 — 2009
+    description: Designed and developed a hyperlocal news platform using CodeIgniter. Integrated Google Maps APIs to deliver location-based news experiences and handled the frontend interaction logic using jQuery.
+    stack:
+      - CodeIgniter
+      - Google Maps API
+      - jQuery
+      - PHP
+      - HTML
+      - CSS
+
+  - company: The Kohan Group
+    role: Web Developer
+    period: 2008
+    description: Built dynamic features for client applications using the Qcodo framework. Responsible for integrating the Authorize.net API to handle secure subscription billing and payment processing workflows.
+    stack:
+      - PHP
+      - Qcodo
+      - AJAX
+      - Authorize.net
+      - SQL
+
+  - company: Element X
+    role: Web Developer
+    period: 2007 — 2008
+    description: Developed internal utilities for logfile analysis and automated data syncing with Microsoft Excel. Independently coded and maintained multiple marketing websites in a startup environment.
+    stack:
+      - PHP
+      - Excel Integration
+      - HTML
+      - CSS
+      - MySQL
