@@ -127,6 +127,7 @@ const { data: projects } = await useAsyncData('projects', () =>
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+  min-height: 100dvh; /* iOS Safari fix - dynamic viewport height */
 }
 
 #site-header {
@@ -134,7 +135,7 @@ const { data: projects } = await useAsyncData('projects', () =>
   height: 110px;
   max-height: 24vh;
   z-index: 0;
-  @media screen and (min-width: 72rem) {
+  @media screen and (min-width: 1152px) {
     height: 160px;
   }
 }
@@ -145,7 +146,7 @@ const { data: projects } = await useAsyncData('projects', () =>
   max-height: 24vh;
   margin-top: 5rem;
   z-index: 0;
-  @media screen and (min-width: 72rem) {
+  @media screen and (min-width: 1152px) {
     height: 240px;
   }
 }
@@ -153,11 +154,13 @@ const { data: projects } = await useAsyncData('projects', () =>
 /* --- Hero Section --- */
 #the-hero {
   padding: 14vh 0 8rem;
+  padding: 14dvh 0 8rem; /* iOS Safari fix */
   position: relative;
   z-index: 10;
 
-  @media screen and (min-width: 48rem) {
+  @media screen and (min-width: 768px) {
     padding: 16vh 0;
+    padding: 16dvh 0; /* iOS Safari fix */
   }
 
   .container {
@@ -166,7 +169,7 @@ const { data: projects } = await useAsyncData('projects', () =>
     gap: 4rem 5%;
     justify-content: space-between;
 
-    @media screen and (min-width: 48rem) {
+    @media screen and (min-width: 768px) {
       flex-direction: row;
     }
   }
@@ -180,13 +183,13 @@ const { data: projects } = await useAsyncData('projects', () =>
 
   .desktop-socials {
     display: none;
-    @media screen and (min-width: 48rem) {
+    @media screen and (min-width: 768px) {
       display: block;
       margin: 2rem 0 0 3.2rem;
     }
   }
 
-  @media screen and (min-width: 48rem) {
+  @media screen and (min-width: 768px) {
     width: clamp(250px, 32vw, 352px);
     margin: 0;
     flex-shrink: 0;
@@ -203,7 +206,7 @@ const { data: projects } = await useAsyncData('projects', () =>
   line-height: 1.25;
   font-weight: 400;
   margin: 0 auto;
-  @media screen and (min-width: 48rem) {
+  @media screen and (min-width: 768px) {
     margin: -8px 0 0;
     max-width: 50rem;
     padding: 0;
@@ -217,7 +220,7 @@ const { data: projects } = await useAsyncData('projects', () =>
     display: block;
     margin-top: 2rem;
     margin-left: 0; /* Restored reset */
-    @media screen and (min-width: 48rem) {
+    @media screen and (min-width: 768px) {
       display: none;
     }
   }
@@ -237,6 +240,7 @@ const { data: projects } = await useAsyncData('projects', () =>
 /* --- Projects Section --- */
 #the-projects {
   min-height: 100vh;
+  min-height: 100dvh; /* iOS Safari fix */
 
   .container {
     max-width: 1440px;
@@ -249,12 +253,12 @@ const { data: projects } = await useAsyncData('projects', () =>
     margin: 0 auto;
 
     /* Tablet: 2 Columns */
-    @media screen and (min-width: 48rem) {
+    @media screen and (min-width: 768px) {
       grid-template-columns: repeat(2, 1fr);
     }
 
     /* Desktop: 3 Columns */
-    @media screen and (min-width: 80rem) {
+    @media screen and (min-width: 1280px) {
       grid-template-columns: repeat(3, 1fr);
     }
   }
