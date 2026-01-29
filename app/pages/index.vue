@@ -75,6 +75,13 @@ const mySocials = [
 const { data: projects } = await useAsyncData('projects', () =>
   queryCollection('projects').order('order', 'ASC').limit(6).all(),
 )
+// Fetch Work Items
+const { data: workData } = await useAsyncData('work', () =>
+  queryCollection('work').first(),
+)
+
+// Access the 'history' property directly from the schema
+const workHistory = computed(() => workData.value?.history || [])
 </script>
 
 <template>
@@ -115,6 +122,19 @@ const { data: projects } = await useAsyncData('projects', () =>
               v-for="project in projects"
               :key="project.path"
               :project="project"
+            />
+          </div>
+        </div>
+      </section>
+
+      <section id="the-work" class="section">
+        <div class="container">
+          <h2 class="section-title is-sr-only">Experience</h2>
+          <div class="work-grid">
+            <work-item
+              v-for="(job, index) in workHistory"
+              :key="index"
+              :item="job"
             />
           </div>
         </div>
@@ -268,6 +288,40 @@ const { data: projects } = await useAsyncData('projects', () =>
     /* Desktop: 3 Columns */
     @media screen and (min-width: 1280px) {
       grid-template-columns: repeat(3, 1fr);
+    }
+  }
+}
+
+/* --- Work Section --- */
+#the-work {
+  margin: 12rem 0 4rem 0;
+  .container {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 5%;
+  }
+
+  .section-title {
+    font-size: clamp(2rem, 5vw, 3rem);
+    margin-bottom: 4rem;
+    color: #fff;
+    text-align: left;
+
+    @media screen and (min-width: 720px) {
+      padding-left: 1rem;
+    }
+  }
+
+  .work-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+
+    /* Tablet/Desktop: 2 Columns */
+    @media screen and (min-width: 720px) {
+      grid-template-columns: repeat(2, 1fr);
+      column-gap: clamp(2rem, 5vw, 6rem);
+      row-gap: 4rem;
     }
   }
 }

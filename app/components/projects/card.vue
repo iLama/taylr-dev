@@ -2,48 +2,48 @@
 const props = defineProps({
   project: {
     type: Object,
-    required: true
-  }
-});
-const bounds = { x: 0, y: 0 };
+    required: true,
+  },
+})
+const bounds = { x: 0, y: 0 }
 
 const prefabs = {
   website: 'View Website',
   component: 'View Component',
   laravel: 'View Repository',
   nuxt: 'View Live Demo',
-  default: 'View Project'
-};
+  default: 'View Project',
+}
 
 const ctaLabel = computed(() => {
-  if (props.project.cta) return props.project.cta;
-  return prefabs[props.project.type] || prefabs.default;
-});
+  if (props.project.cta) return props.project.cta
+  return prefabs[props.project.type] || prefabs.default
+})
 
 const handleMouseEnter = (e) => {
-  const el = e.currentTarget;
+  const el = e.currentTarget
   // CALCULATION: Happens ONCE when you enter the card.
-  const rect = el.getBoundingClientRect();
-  bounds.x = rect.left;
-  bounds.y = rect.top;
+  const rect = el.getBoundingClientRect()
+  bounds.x = rect.left
+  bounds.y = rect.top
 
-  el.style.setProperty('--spotlight-opacity', '1');
-};
+  el.style.setProperty('--spotlight-opacity', '1')
+}
 
 const handleMouseMove = (e) => {
-  const el = e.currentTarget;
+  const el = e.currentTarget
   // RENDER: Uses cached math. Zero layout thrashing.
-  const x = e.clientX - bounds.x;
-  const y = e.clientY - bounds.y;
+  const x = e.clientX - bounds.x
+  const y = e.clientY - bounds.y
 
-  el.style.setProperty('--mouse-x', `${x}px`);
-  el.style.setProperty('--mouse-y', `${y}px`);
-};
+  el.style.setProperty('--mouse-x', `${x}px`)
+  el.style.setProperty('--mouse-y', `${y}px`)
+}
 
 const handleMouseLeave = (e) => {
-  const el = e.currentTarget;
-  el.style.setProperty('--spotlight-opacity', '0');
-};
+  const el = e.currentTarget
+  el.style.setProperty('--spotlight-opacity', '0')
+}
 </script>
 
 <template>
@@ -72,7 +72,9 @@ const handleMouseLeave = (e) => {
       <p>{{ project.description }}</p>
 
       <ul class="tech-pills">
-        <li v-for="tech in project.stack" :key="tech">{{ tech }}</li>
+        <li v-for="tech in project.stack" :key="tech">
+          <ui-tag :label="tech" variant="project" />
+        </li>
       </ul>
 
       <div class="cta-label">
@@ -212,26 +214,7 @@ const handleMouseLeave = (e) => {
       list-style: none;
 
       li {
-        background: rgba(38, 46, 58, 0.25);
-        border: 1px solid rgba(164, 177, 205, 0.15);
-        color: rgba(255, 255, 255, 0.75);
-        font-size: 0.75rem;
-        padding: 4px 10px;
-        border-radius: 4px;
-        text-transform: uppercase;
-        letter-spacing: 0.08em;
-        font-weight: 700;
-        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-
-        @media (hover: hover) {
-          &:hover {
-            background: rgba(38, 46, 58, 0.6);
-            border-color: rgba(255, 255, 255, 0.4);
-            color: #ffffff;
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-          }
-        }
+        display: contents;
       }
     }
 
