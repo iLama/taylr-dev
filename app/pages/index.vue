@@ -1,4 +1,10 @@
-<script setup>
+<script setup lang="ts">
+interface SocialLink {
+  name: string
+  url: string
+  icon: string
+}
+
 const title = 'Taylor Simpson | Senior Full-Stack Engineer'
 const description =
   'Senior Full-Stack Engineer specializing in scalable Nuxt, Laravel, and WordPress architectures.'
@@ -9,7 +15,6 @@ const image = 'https://taylr.dev/assets/images/social-share.jpg'
 useSeoMeta({
   title,
   description,
-  canonical: url,
 
   // Open Graph (Facebook, LinkedIn, Slack)
   ogTitle: title,
@@ -29,10 +34,11 @@ useSeoMeta({
 
 // 3. Schema.org JSON-LD (The "Knowledge Graph" Card)
 useHead({
+  link: [{ rel: 'canonical', href: url }],
   script: [
     {
       type: 'application/ld+json',
-      children: JSON.stringify({
+      innerHTML: JSON.stringify({
         '@context': 'https://schema.org',
         '@type': 'Person',
         name: 'Taylor Simpson',
@@ -58,7 +64,7 @@ useHead({
 })
 
 // 1. Data: Social Links
-const mySocials = [
+const mySocials: SocialLink[] = [
   {
     name: 'Github',
     url: 'https://github.com/iLama',
@@ -144,6 +150,9 @@ const workHistory = computed(() => workData.value?.history || [])
     <footer id="site-footer">
       <waves-bottom-wave />
     </footer>
+    <div id="dont-you-dare" class="footer-danger-zone">
+      <ToyBoxDoNotClick />
+    </div>
   </div>
 </template>
 
@@ -324,5 +333,14 @@ const workHistory = computed(() => workData.value?.history || [])
       row-gap: 4rem;
     }
   }
+}
+
+/* --- Super Secret Forbidden Zone --- */
+.footer-danger-zone {
+  padding: 4rem 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #222a37; /* Slightly darker than the rest of the site */
 }
 </style>

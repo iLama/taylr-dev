@@ -15,8 +15,8 @@ defineProps<{
 <template>
   <article class="work-item">
     <div class="timeline-col">
-      <div class="dot"></div>
-      <div class="spine"></div>
+      <div class="dot" />
+      <div class="spine" />
     </div>
 
     <div class="content-col">
@@ -144,7 +144,7 @@ defineProps<{
 }
 
 .period {
-  font-family: monospace;
+  font-family: var(--font-mono, monospace);
   font-size: 0.85rem;
   color: #94a3b8;
   white-space: nowrap;

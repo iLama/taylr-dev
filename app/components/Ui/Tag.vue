@@ -67,7 +67,7 @@ withDefaults(defineProps<Props>(), {
 
   /* --- VARIANT: WORK --- */
   &.variant-work {
-    font-family: monospace;
+    font-family: var(--font-mono, monospace);
     color: #cbd5e1;
     background: rgba(255, 255, 255, 0.05);
     padding: 0.2rem 0.6rem;
