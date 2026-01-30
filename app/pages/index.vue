@@ -142,6 +142,7 @@ const workHistory = computed(() => workData.value?.history || [])
     </main>
 
     <footer id="site-footer">
+      <ToyBoxDoNotClick />
       <waves-bottom-wave />
     </footer>
   </div>
