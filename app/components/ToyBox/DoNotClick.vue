@@ -375,7 +375,7 @@ const restore = () => {
               Great job.
             </h1>
 
-            <div class="terminal-container">
+            <div class="terminal-container" role="log" aria-live="polite">
               <div
                 v-for="(line, lIndex) in lines"
                 :key="lIndex"
@@ -451,10 +451,15 @@ const restore = () => {
             </div>
 
             <div class="modal-overlay" :class="{ visible: showModal }">
-              <div class="modal-card">
-                <h2>Final Chance.</h2>
+              <div
+                class="modal-card"
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="modal-title"
+              >
+                <h2 id="modal-title">Final Chance.</h2>
                 <p class="modal-subtitle">
-                  Submit your apology to restore the timeline.
+                  Submit your apology to bring the site back online.
                 </p>
 
                 <form class="apology-form" @submit.prevent="handleSendEmail">
@@ -474,22 +479,27 @@ const restore = () => {
                       name="website_url"
                       tabindex="-1"
                       autocomplete="off"
-                    >
+                    />
                   </div>
 
                   <div class="form-group">
-                    <label>Your Email</label>
+                    <label for="apology-email">Your Email</label>
                     <input
+                      id="apology-email"
                       v-model="form.email"
                       type="email"
                       placeholder="so I can reply to your job offer..."
                       required
-                    >
+                    />
                   </div>
 
                   <div class="form-group">
-                    <label>Your Apology (Required)</label>
-                    <textarea v-model="form.message" required />
+                    <label for="apology-message">Your Apology (Required)</label>
+                    <textarea
+                      id="apology-message"
+                      v-model="form.message"
+                      required
+                    />
                   </div>
 
                   <button

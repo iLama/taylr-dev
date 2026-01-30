@@ -42,6 +42,19 @@ export default defineNuxtConfig({
     '@nuxt/image',
     '@nuxtjs/sitemap',
   ],
+  htmlValidator: {
+    options: {
+      extends: [
+        'html-validate:document',
+        'html-validate:recommended',
+        'html-validate:standard',
+      ],
+      rules: {
+        'void-style': 'off',
+        'no-trailing-whitespace': 'off',
+      },
+    },
+  },
   fonts: {
     families: [
       { name: 'Bungee Shade', provider: 'google' },
