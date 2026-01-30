@@ -1,7 +1,7 @@
 history:
   - company: Supreme Optimization
     role: Senior Developer
-    period: 2026 — Present
+    period: 2025 — Present
     description: Core developer for Supreme Intelligence, a secure, healthcare-specific Artificial Intelligence Platform (AIP). Focused on consolidating disparate AI models and agent-based workflows into a unified, end-to-end system that powers business strategy, MLR review, and campaign activation.
     stack:
       - Laravel
@@ -35,8 +35,8 @@ history:
       - jQuery
       - CodeIgniter
       - MySQL
-      - HTML5
-      - CSS3
+      - HTML
+      - CSS
       - Magento
 
   - company: C3i3
