@@ -17,6 +17,10 @@
   --card-border-hover: rgba(255, 255, 255, 0.3);
   --highlight: #a4b1cd;
   --blue-pop: #3a4b63;
+
+  /* --- Typography Variables --- */
+  --font-primary: 'Cairo', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
 }
 
 /* SCSS Helpers (Optional, mapped to CSS vars) */

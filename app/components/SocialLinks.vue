@@ -1,13 +1,13 @@
-<script setup>
-defineProps({
-  links: {
-    type: Array,
-    required: true,
-    default: () => [],
-    // Senior Touch: Validate that the data structure is correct
-    validator: (items) => items.every(item => item.name && item.url && item.icon)
-  }
-})
+<script setup lang="ts">
+interface SocialLink {
+  name: string
+  url: string
+  icon: string
+}
+
+defineProps<{
+  links: SocialLink[]
+}>()
 </script>
 
 <template>

@@ -4,7 +4,14 @@ input,
 textarea,
 select,
 a {
-  font-family: 'Cairo', sans-serif;
+  font-family: var(--font-primary);
+}
+
+code,
+pre,
+kbd,
+.font-mono {
+  font-family: var(--font-mono);
 }
 
 .is-sr-only {

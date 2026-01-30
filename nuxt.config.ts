@@ -46,10 +46,8 @@ export default defineNuxtConfig({
     families: [
       { name: 'Bungee Shade', provider: 'google' },
       { name: 'Cairo', provider: 'google' },
+      { name: 'IBM Plex Mono', provider: 'google', weights: ['400', '700'] },
     ],
-    experimental: {
-      addPreloadLinks: true,
-    },
   },
   vite: {
     css: {

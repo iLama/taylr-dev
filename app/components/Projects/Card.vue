@@ -1,13 +1,21 @@
-<script setup>
-const props = defineProps({
-  project: {
-    type: Object,
-    required: true,
-  },
-})
+<script setup lang="ts">
+interface Project {
+  title: string
+  description: string
+  image?: string
+  link?: string
+  stack?: string[]
+  type?: string
+  cta?: string
+}
+
+const props = defineProps<{
+  project: Project
+}>()
+
 const bounds = { x: 0, y: 0 }
 
-const prefabs = {
+const prefabs: Record<string, string> = {
   website: 'View Website',
   component: 'View Component',
   laravel: 'View Repository',
@@ -17,11 +25,11 @@ const prefabs = {
 
 const ctaLabel = computed(() => {
   if (props.project.cta) return props.project.cta
-  return prefabs[props.project.type] || prefabs.default
+  return (props.project.type && prefabs[props.project.type]) || prefabs.default
 })
 
-const handleMouseEnter = (e) => {
-  const el = e.currentTarget
+const handleMouseEnter = (e: MouseEvent) => {
+  const el = e.currentTarget as HTMLElement
   // CALCULATION: Happens ONCE when you enter the card.
   const rect = el.getBoundingClientRect()
   bounds.x = rect.left
@@ -30,8 +38,8 @@ const handleMouseEnter = (e) => {
   el.style.setProperty('--spotlight-opacity', '1')
 }
 
-const handleMouseMove = (e) => {
-  const el = e.currentTarget
+const handleMouseMove = (e: MouseEvent) => {
+  const el = e.currentTarget as HTMLElement
   // RENDER: Uses cached math. Zero layout thrashing.
   const x = e.clientX - bounds.x
   const y = e.clientY - bounds.y
@@ -40,8 +48,8 @@ const handleMouseMove = (e) => {
   el.style.setProperty('--mouse-y', `${y}px`)
 }
 
-const handleMouseLeave = (e) => {
-  const el = e.currentTarget
+const handleMouseLeave = (e: MouseEvent) => {
+  const el = e.currentTarget as HTMLElement
   el.style.setProperty('--spotlight-opacity', '0')
 }
 </script>
