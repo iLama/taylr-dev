@@ -162,7 +162,6 @@ const workHistory = computed(() => workData.value?.history || [])
   display: flex;
   flex-direction: column;
   min-height: 100vh;
-  min-height: 100dvh; /* iOS Safari fix - dynamic viewport height */
 }
 
 #site-header {
@@ -189,13 +188,13 @@ const workHistory = computed(() => workData.value?.history || [])
 /* --- Hero Section --- */
 #the-hero {
   padding: 14vh 0 8rem;
-  padding: 14dvh 0 8rem; /* iOS Safari fix */
+  padding: 14vh 0 8rem; /* iOS Safari fix */
   position: relative;
   z-index: 10;
 
   @media screen and (min-width: 720px) {
     padding: 16vh 0;
-    padding: 16dvh 0; /* iOS Safari fix */
+    padding: 16vh 0; /* iOS Safari fix */
   }
 
   .container {
@@ -277,7 +276,6 @@ const workHistory = computed(() => workData.value?.history || [])
 /* --- Projects Section --- */
 #the-projects {
   min-height: 100vh;
-  min-height: 100dvh; /* iOS Safari fix */
 
   .container {
     max-width: 1440px;
