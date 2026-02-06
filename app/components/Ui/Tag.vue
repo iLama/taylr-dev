@@ -23,8 +23,7 @@ withDefaults(defineProps<Props>(), {
   justify-content: center;
   cursor: default;
 
-  /* --- THE FIX FOR BUMPINESS --- */
-  /* Forces GPU acceleration and stabilizes text rendering during animation */
+  /* GPU acceleration for smooth animation */
   transform: translateZ(0);
   backface-visibility: hidden;
   will-change:
@@ -58,7 +57,7 @@ withDefaults(defineProps<Props>(), {
       &:hover {
         background: rgba(38, 46, 58, 0.6);
         border-color: rgba(255, 255, 255, 0.4);
-        color: #ffffff;
+        color: var(--text-main);
         transform: translateY(-2px);
         box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
       }
@@ -68,7 +67,7 @@ withDefaults(defineProps<Props>(), {
   /* --- VARIANT: WORK --- */
   &.variant-work {
     font-family: var(--font-mono, monospace);
-    color: #cbd5e1;
+    color: var(--text-secondary);
     background: rgba(255, 255, 255, 0.05);
     padding: 0.2rem 0.6rem;
     border: 1px solid rgba(255, 255, 255, 0.05);
@@ -77,7 +76,7 @@ withDefaults(defineProps<Props>(), {
     @media (hover: hover) {
       &:hover {
         background: rgba(255, 255, 255, 0.1);
-        color: #fff;
+        color: var(--text-main);
         border-color: rgba(255, 255, 255, 0.2);
       }
     }

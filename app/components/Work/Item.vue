@@ -31,11 +31,7 @@ defineProps<{
 
       <p class="description">{{ item.description }}</p>
 
-      <ul v-if="item.stack" class="tech-pills">
-        <li v-for="tech in item.stack" :key="tech">
-          <ui-tag :label="tech" variant="work" />
-        </li>
-      </ul>
+      <ui-tag-list v-if="item.stack" :items="item.stack" variant="work" class="tech-pills" />
     </div>
   </article>
 </template>
@@ -48,9 +44,9 @@ defineProps<{
 
   &:hover {
     .dot {
-      background: #fff;
+      background: var(--text-main);
       box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
-      border-color: #fff;
+      border-color: var(--text-main);
     }
     .spine {
       background: linear-gradient(
@@ -60,18 +56,18 @@ defineProps<{
       );
     }
     .role {
-      color: #fff;
+      color: var(--text-main);
     }
   }
 
   &:first-child {
     .dot {
-      background: #10b981;
-      border-color: #10b981;
+      background: var(--accent-success);
+      border-color: var(--accent-success);
       box-shadow: 0 0 12px rgba(16, 185, 129, 0.4);
     }
     .role {
-      color: #fff;
+      color: var(--text-main);
     }
   }
 }
@@ -88,7 +84,7 @@ defineProps<{
 .dot {
   width: 10px;
   height: 10px;
-  background: #090808;
+  background: var(--bg-main);
   border: 2px solid #4a5568;
   border-radius: 50%;
   transition: all 0.3s ease;
@@ -131,7 +127,7 @@ defineProps<{
 .role {
   font-size: 1.25rem;
   font-weight: 700;
-  color: #fff;
+  color: var(--text-main);
   margin: 0 0 0.25rem 0;
   line-height: 1.2;
   transition: color 0.3s ease;
@@ -139,7 +135,7 @@ defineProps<{
 
 .company {
   font-size: 1rem;
-  color: #cbd5e1;
+  color: var(--text-secondary);
   font-weight: 400;
 }
 
@@ -160,22 +156,12 @@ defineProps<{
 .description {
   font-size: 1rem;
   line-height: 1.6;
-  color: #cbd5e1;
+  color: var(--text-secondary);
   margin: 0 0 1.5rem 0;
   max-width: 55ch;
 }
 
 .tech-pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-top: auto;
   margin: auto 0 0 0;
-  padding: 0;
-  list-style: none;
-
-  li {
-    display: contents;
-  }
 }
 </style>

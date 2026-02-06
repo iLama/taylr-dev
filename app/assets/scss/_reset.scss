@@ -53,12 +53,12 @@ select {
 
 :focus-visible {
   outline: 2px solid var(--highlight);
-  /* Uses your purple/blue color */
   outline-offset: 4px;
 }
 
 /* Respect user's motion preferences */
 @media (prefers-reduced-motion: reduce) {
+
   *,
   *::before,
   *::after {

@@ -5,6 +5,7 @@
   --card-bg: #131313;
   --text-main: #ffffff;
   --text-muted: rgba(255, 255, 255, 0.7);
+  --text-secondary: #cbd5e1;
 
   /* Wave Palette */
   --wave-1: #1f222d;
@@ -17,14 +18,9 @@
   --card-border-hover: rgba(255, 255, 255, 0.3);
   --highlight: #a4b1cd;
   --blue-pop: #3a4b63;
+  --accent-success: #10b981;
 
-  /* --- Typography Variables --- */
+  /* Typography */
   --font-primary: 'Cairo', sans-serif;
   --font-mono: 'IBM Plex Mono', monospace;
 }
-
-/* SCSS Helpers (Optional, mapped to CSS vars) */
-$bg-main: var(--bg-main);
-$text-main: var(--text-main);
-$wave-1: var(--wave-1);
-$wave-4: var(--wave-4);
