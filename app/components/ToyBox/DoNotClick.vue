@@ -30,7 +30,6 @@ const form = ref({
   message:
     "I'm sorry for deleting your site. I know it could never make up for what I've done, but I would like to offer you a job.",
   website_url: '', // Honeypot
-  confirm_email: '', // Honeypot
 })
 
 const lines = ref<
@@ -765,7 +764,6 @@ const restore = () => {
   border: 1px solid #eab308;
   color: #eab308;
   font-weight: bold;
-  /* CHANGE: Width is now 100% and text wraps properly */
   width: 100%;
   max-width: none;
   white-space: normal;

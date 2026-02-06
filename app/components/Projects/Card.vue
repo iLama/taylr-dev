@@ -79,11 +79,7 @@ const handleMouseLeave = (e: MouseEvent) => {
       <h3>{{ project.title }}</h3>
       <p>{{ project.description }}</p>
 
-      <ul class="tech-pills">
-        <li v-for="tech in project.stack" :key="tech">
-          <ui-tag :label="tech" variant="project" />
-        </li>
-      </ul>
+      <ui-tag-list v-if="project.stack" :items="project.stack" variant="project" class="tech-pills" />
 
       <div class="cta-label">
         {{ ctaLabel }}
@@ -203,7 +199,7 @@ const handleMouseLeave = (e: MouseEvent) => {
     }
 
     p {
-      color: #ffffff;
+      color: var(--text-main);
       font-size: 1.2rem;
       line-height: 1.25;
       margin: 0 0 1.5rem;
@@ -214,16 +210,7 @@ const handleMouseLeave = (e: MouseEvent) => {
     }
 
     .tech-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
       margin: 0 0 2rem 0;
-      padding: 0;
-      list-style: none;
-
-      li {
-        display: contents;
-      }
     }
 
     .cta-label {

@@ -29,7 +29,6 @@ useSeoMeta({
   twitterTitle: title,
   twitterDescription: description,
   twitterImage: image,
-  // twitterCreator: '@yourhandle', // Optional
 })
 
 // 3. Schema.org JSON-LD (The "Knowledge Graph" Card)
@@ -188,13 +187,11 @@ const workHistory = computed(() => workData.value?.history || [])
 /* --- Hero Section --- */
 #the-hero {
   padding: 14vh 0 8rem;
-  padding: 14vh 0 8rem; /* iOS Safari fix */
   position: relative;
   z-index: 10;
 
   @media screen and (min-width: 720px) {
     padding: 16vh 0;
-    padding: 16vh 0; /* iOS Safari fix */
   }
 
   .container {
@@ -236,7 +233,7 @@ const workHistory = computed(() => workData.value?.history || [])
   font-size: clamp(1.5rem, 0.625rem + 1.97vw, 2.2rem);
   letter-spacing: -0.01em;
   text-align: left;
-  color: rgba(255, 255, 255, 0.7);
+  color: var(--text-muted);
   line-height: 1.25;
   font-weight: 400;
   margin: 0 auto;
@@ -255,7 +252,7 @@ const workHistory = computed(() => workData.value?.history || [])
   .mobile-socials {
     display: block;
     margin-top: 2rem;
-    margin-left: 0; /* Restored reset */
+    margin-left: 0;
     @media screen and (min-width: 720px) {
       display: none;
     }
@@ -263,12 +260,12 @@ const workHistory = computed(() => workData.value?.history || [])
 
   .keyword {
     font-weight: 700;
-    color: #a4b1cd;
+    color: var(--highlight);
     text-shadow: 0 0 15px rgba(38, 46, 58, 0.4);
     transition: color 0.3s ease;
 
     &:hover {
-      color: #ffffff;
+      color: var(--text-main);
     }
   }
 }
@@ -311,7 +308,7 @@ const workHistory = computed(() => workData.value?.history || [])
   .section-title {
     font-size: clamp(2rem, 5vw, 3rem);
     margin-bottom: 4rem;
-    color: #fff;
+    color: var(--text-main);
     text-align: left;
 
     @media screen and (min-width: 720px) {

@@ -52,7 +52,7 @@ defineProps<{
     text-align: left;
 
     /* Bio highlight color */
-    color: #a4b1cd;
+    color: var(--highlight);
     text-decoration: none;
     transition: color 0.3s ease; /* Smooth color transition */
 
@@ -73,7 +73,7 @@ defineProps<{
         width: 100%;
         height: 2px;
         border-radius: 2px;
-        background-color: #a4b1cd;
+        background-color: var(--highlight);
         bottom: 0.12em;
         left: 0;
         transform-origin: right;
@@ -83,11 +83,11 @@ defineProps<{
     }
 
     &:hover {
-      color: #ffffff;
+      color: var(--text-main);
 
       .social-label {
         &::before {
-          background-color: #ffffff;
+          background-color: var(--text-main);
           transform-origin: left;
           transform: scaleX(1);
         }

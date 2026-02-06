@@ -1,23 +1,31 @@
-# Nuxt 3 Minimal Starter
+# Taylr Dev Portfolio
 
-Look at the [Nuxt 3 documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+A personal portfolio and developer showcase built with modern web technologies.
+
+## 🚀 Tech Stack
+
+- **Framework:** [Nuxt 4](https://nuxt.com) (Vue 3)
+- **Styling:** SCSS / Sass
+- **Database:** SQLite (via `better-sqlite3`)
+- **Email:** Resend
+- **Security:** Nuxt Security
+- **Linting:** ESLint + Prettier
 
 ## Setup
 
-Make sure to install the dependencies:
+1. Clone the repository.
+2. Copy the environment template and add your API key:
 
 ```bash
-# npm
+cp .env.example .env
+```
+
+3. Edit `.env` and add your [Resend](https://resend.com) API key (required for the contact form).
+
+4. Install dependencies:
+
+```bash
 npm install
-
-# pnpm
-pnpm install
-
-# yarn
-yarn install
-
-# bun
-bun install
 ```
 
 ## Development Server
