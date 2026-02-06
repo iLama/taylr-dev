@@ -1,0 +1,44 @@
+name: Production Integrity
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [dev]
+  workflow_dispatch:
+
+jobs:
+  validate:
+    name: Verify Build & Integrity
+    runs-on: ubuntu-latest
+
+    # Ensure CI environment matches DigitalOcean App Platform
+    env:
+      SERVER_PRESET: digital-ocean
+      NODE_ENV: production
+      # Mock sensitive keys to satisfy build-time validation
+      RESEND_API_KEY: ${{ secrets.RESEND_API_KEY || 'ci-placeholder-key' }}
+
+    steps:
+      - name: Checkout Source
+        uses: actions/checkout@v4
+
+      # Runtime: Node 20 (Matches DO 'node-js' slug)
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Static Analysis
+        run: npm run lint
+
+      - name: TypeScript Validation
+        run: npx nuxi typecheck
+
+      # Compilation Check (Verifies DO-specific build output)
+      - name: Build Application
+        run: npm run build
