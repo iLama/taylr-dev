@@ -22,11 +22,10 @@ jobs:
       - name: Checkout Source
         uses: actions/checkout@v4
 
-      # Runtime: Node 20 (Matches DO 'node-js' slug)
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '24' # Correct for 2026 LTS
           cache: 'npm'
 
       # Install ALL dependencies (including devDependencies)
@@ -38,7 +37,7 @@ jobs:
         run: npm run lint
 
       - name: TypeScript Validation
-        run: npx nuxi typecheck
+        run: npm run typecheck
 
       # Compilation Check
       # NOW we tell Nuxt to build for production
