@@ -12,11 +12,10 @@ jobs:
     name: Verify Build & Integrity
     runs-on: ubuntu-latest
 
-    # Ensure CI environment matches DigitalOcean App Platform
+    # Global Env (Available to all steps)
     env:
       SERVER_PRESET: digital-ocean
-      NODE_ENV: production
-      # Mock sensitive keys to satisfy build-time validation
+      # Mock sensitive keys for build validation
       RESEND_API_KEY: ${{ secrets.RESEND_API_KEY || 'ci-placeholder-key' }}
 
     steps:
@@ -30,6 +29,8 @@ jobs:
           node-version: '20'
           cache: 'npm'
 
+      # Install ALL dependencies (including devDependencies)
+      # We do NOT set NODE_ENV=production here, or Nuxt won't install.
       - name: Install Dependencies
         run: npm ci
 
@@ -39,6 +40,9 @@ jobs:
       - name: TypeScript Validation
         run: npx nuxi typecheck
 
-      # Compilation Check (Verifies DO-specific build output)
+      # Compilation Check
+      # NOW we tell Nuxt to build for production
       - name: Build Application
         run: npm run build
+        env:
+          NODE_ENV: production
